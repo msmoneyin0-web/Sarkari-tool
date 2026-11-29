@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>सरकारी फॉर्म फोटो व सिग्नेचर रिसाइज़र (नाम और तारीख सहित)</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #f1f5f9; margin: 0; padding: 14px; color: #0f172a; }
+    .container { max-width: 540px; margin: 0 auto; background: #ffffff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .install-bar { display: none; background: #eff6ff; border: 1.5px solid #2563eb; padding: 10px 12px; border-radius: 10px; margin-bottom: 14px; align-items: center; justify-content: space-between; gap: 10px; }
+    .install-bar span { font-size: 0.85rem; font-weight: 700; color: #1e3a8a; }
+    .btn-install { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+    h1 { font-size: 1.35rem; margin: 0 0 6px; color: #1e3a8a; text-align: center; }
+    .sub { font-size: 0.88rem; color: #475569; text-align: center; margin-bottom: 16px; }
+    .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .preset-btn { background: #eff6ff; border: 1.5px solid #3b82f6; color: #1d4ed8; padding: 10px 8px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .preset-btn.active { background: #2563eb; color: #fff; }
+    .box { border: 2px dashed #94a3b8; border-radius: 10px; padding: 18px; text-align: center; background: #f8fafc; margin-bottom: 14px; cursor: pointer; display: block; }
+    .box input { display: none; }
+    .box-label { font-weight: 600; color: #0f172a; display: block; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    label { font-size: 0.82rem; font-weight: 600; color: #334155; display: block; margin-bottom: 4px; }
+    input[type="text"], input[type="number"], input[type="date"] { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; }
+    .toggle-row { display: flex; align-items: center; gap: 8px; background: #fefce8; border: 1px solid #fde047; padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 0.88rem; font-weight: 600; }
+    .btn-main { width: 100%; background: #16a34a; color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .btn-main:disabled { background: #94a3b8; }
+    .preview-area { margin-top: 16px; text-align: center; display: none; background: #f8fafc; padding: 14px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .preview-area img { max-width: 100%; max-height: 240px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .info-badge { display: inline-block; background: #dcfce7; color: #166534; font-weight: 700; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin: 10px 0; }
+    .btn-dl { display: block; width: 100%; background: #2563eb; color: #fff; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+    .promo-card { margin-top: 18px; background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; padding: 14px; border-radius: 10px; text-align: center; }
+    .promo-card h3 { margin: 0 0 6px; font-size: 1rem; color: #facc15; }
+    .promo-card p { margin: 0 0 10px; font-size: 0.83rem; color: #e2e8f0; }
+    .promo-btn { display: inline-block; background: #facc15; color: #0f172a; padding: 8px 16px; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ऐप इंस्टॉल बार -->
+    <div class="install-bar" id="installBar">
+      <span>📲 बिना इंटरनेट चलाने के लिए ऐप सेव करें</span>
+      <button type="button" class="btn-install" id="installBtn">ऐप इंस्टॉल करें</button>
+    </div>
+
+    <h1>सरकारी फॉर्म फोटो व सिग्नेचर रिसाइज़र</h1>
+    <p class="sub">SSC, UP Police, Railway, Agniveer के लिए 1 सेकंड में फोटो तैयार करें</p>
+
+    <div class="presets">
+      <button type="button" class="preset-btn active" onclick="setPreset('photo', this)">📷 पासपोर्ट फोटो (20-50 KB)</button>
+      <button type="button" class="preset-btn" onclick="setPreset('sign', this)">✍️ सिग्नेचर (10-20 KB)</button>
+    </div>
+
+    <label class="box" for="fileInput">
+      <input type="file" id="fileInput" accept="image/*" />
+      <span class="box-label" id="fileName">📁 यहाँ क्लिक करके फोटो या सिग्नेचर चुनें</span>
+    </label>
+
+    <div class="grid">
+      <div>
+        <label>चौड़ाई (Width px)</label>
+        <input type="number" id="widthInput" value="350" />
+      </div>
+      <div>
+        <label>ऊंचाई (Height px)</label>
+        <input type="number" id="heightInput" value="450" />
+      </div>
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label>अधिकतम साइज कितना चाहिए? (Target KB)</label>
+      <input type="number" id="targetKb" value="40" min="5" max="500" />
+    </div>
+
+    <div class="toggle-row">
+      <input type="checkbox" id="addTextCheck" checked onchange="toggleNameFields()" />
+      <label for="addTextCheck" style="margin:0; cursor:pointer;">फोटो के नीचे नाम और तारीख (DOP) लिखें</label>
+    </div>
+
+    <div class="grid" id="nameFields">
+      <div>
+        <label>आवेदक का नाम (Name)</label>
+        <input type="text" id="candName" placeholder="जैसे: MOHD SHAVEJ" />
+      </div>
+      <div>
+        <label>फोटो की तारीख (DOP)</label>
+        <input type="date" id="dopDate" />
+      </div>
+    </div>
+
+    <button type="button" class="btn-main" id="processBtn" onclick="processImage()" disabled>⚡ फोटो तैयार करें</button>
+
+    <div class="preview-area" id="previewArea">
+      <img id="resultImg" alt="Resized Output" />
+      <div><span class="info-badge" id="sizeInfo">नया साइज: 0 KB</span></div>
+      <a id="downloadLink" class="btn-dl" download="sarkari_form_photo.jpg">⬇️ फोटो डाउनलोड करें (JPG)</a>
+    </div>
+
+    <div class="promo-card">
+      <h3>📚 परीक्षा की तैयारी के लिए सॉल्व्ड पेपर</h3>
+      <p>SSC GD, UP Police और Railway के पिछले वर्षों के हल प्रश्न-पत्र व शॉर्ट नोट्स (सिर्फ ₹29 में)</p>
+      <a href="#" class="promo-btn">अभी डाउनलोड करें →</a>
+    </div>
+  </div>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <script>
+    // PWA Service Worker रजिस्ट्रेशन
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    // ऐप इंस्टॉल प्रॉम्प्ट हैंडलर
+    let deferredPrompt;
+    const installBar = document.getElementById('installBar');
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBar.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installBar.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+
+    // इमेज रिसाइज़र लॉजिक
+    let selectedImage = null;
+    document.getElementById('dopDate').valueAsDate = new Date();
+
+    function setPreset(type, btn) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (type === 'photo') {
+        document.getElementById('widthInput').value = 350;
+        document.getElementById('heightInput').value = 450;
+        document.getElementById('targetKb').value = 40;
+        document.getElementById('addTextCheck').checked = true;
+      } else {
+        document.getElementById('widthInput').value = 400;
+        document.getElementById('heightInput').value = 150;
+        document.getElementById('targetKb').value = 15;
+        document.getElementById('addTextCheck').checked = false;
+      }
+      toggleNameFields();
+    }
+
+    function toggleNameFields() {
+      const checked = document.getElementById('addTextCheck').checked;
+      document.getElementById('nameFields').style.display = checked ? 'grid' : 'none';
+    }
+
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('fileName').innerText = "✅ चुना गया: " + file.name;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          selectedImage = img;
+          document.getElementById('processBtn').disabled = false;
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function formatDate(dateStr) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-");
+      return `${d}-${m}-${y}`;
+    }
+
+    function processImage() {
+      if (!selectedImage) return;
+      const w = parseInt(document.getElementById('widthInput').value) || 350;
+      const h = parseInt(document.getElementById('heightInput').value) || 450;
+      const targetKb = parseInt(document.getElementById('targetKb').value) || 40;
+      const addText = document.getElementById('addTextCheck').checked;
+      const name = document.getElementById('candName').value.trim().toUpperCase();
+      const dop = formatDate(document.getElementById('dopDate').value);
+
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = w;
+      canvas.height = h;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      const stripHeight = (addText && (name || dop)) ? Math.round(h * 0.16) : 0;
+      ctx.drawImage(selectedImage, 0, 0, w, h - stripHeight);
+
+      if (stripHeight > 0) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, h - stripHeight, w, stripHeight);
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(0, h - stripHeight, w, stripHeight);
+
+        ctx.fillStyle = "#000000";
+        ctx.textAlign = "center";
+        const fontSize = Math.max(11, Math.round(stripHeight * 0.34));
+        ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+
+        if (name && dop) {
+          ctx.fillText(name, w / 2, h - stripHeight + fontSize + 3);
+          ctx.fillText("DOP: " + dop, w / 2, h - 6);
+        } else {
+          ctx.fillText(name || ("DOP: " + dop), w / 2, h - (stripHeight / 2) + (fontSize / 3));
+        }
+      }
+
+      let minQ = 0.05, maxQ = 0.98, bestDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+      for (let i = 0; i < 8; i++) {
+        let midQ = (minQ + maxQ) / 2;
+        let dataUrl = canvas.toDataURL('image/jpeg', midQ);
+        let sizeKb = Math.round((dataUrl.length * 3 / 4) / 1024);
+        if (sizeKb <= targetKb) {
+          bestDataUrl = dataUrl;
+          minQ = midQ;
+        } else {
+          maxQ = midQ;
+        }
+      }
+
+      const finalKb = ((bestDataUrl.length * 3 / 4) / 1024).toFixed(1);
+      document.getElementById('resultImg').src = bestDataUrl;
+      document.getElementById('sizeInfo').innerText = `✅ नया साइज: ${finalKb} KB (${w}x${h} px)`;
+      document.getElementById('downloadLink').href = bestDataUrl;
+      document.getElementById('previewArea').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
